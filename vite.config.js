@@ -9,4 +9,8 @@ export default defineConfig({
   resolve: {
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
   },
+  server: {
+    // Send /auth requests to the Express backend, so no CORS setup is needed in development
+    proxy: { '/auth': 'http://localhost:3000' },
+  },
 })
